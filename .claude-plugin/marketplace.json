@@ -6,6 +6,11 @@
   },
   "plugins": [
     {
+      "name": "cruft-buster",
+      "source": "./cruft-buster",
+      "description": "Audits a messy Claude Code setup and proposes a cleanup"
+    },
+    {
       "name": "product-check",
       "source": "./product-check",
       "description": "Checks whether a product ad is legit and finds a better place to buy"

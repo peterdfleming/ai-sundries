@@ -5,13 +5,18 @@ Small tools I've built for working with AI, mostly Claude Code so far. I'm addin
 | Tool | What it does |
 | --- | --- |
 | [Product Check](product-check/) | Tells you whether that Instagram ad is a scam, a markup, or a fair deal |
+| [Cruft Buster](cruft-buster/) | Finds what's gone stale in your Claude Code setup, then cleans it up |
 
 ## Install
 
-In a Claude Code terminal session:
+Each tool installs on its own. In a Claude Code terminal session, run the line for the one you want:
 
 ```
 /plugin install product-check --marketplace peterdfleming/ai-sundries
+```
+
+```
+/plugin install cruft-buster --marketplace peterdfleming/ai-sundries
 ```
 
 In the Claude desktop app, click **+** next to the prompt box, then **Plugins**, then **Add marketplace**, and enter `peterdfleming/ai-sundries`.
