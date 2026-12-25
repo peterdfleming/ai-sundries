@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;width:760px;padding:28px 36px 32px;font:17px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1a1a1a}
+.tag{display:inline-block;font-size:13px;color:#6b4a00;background:#fff3d1;border-radius:6px;padding:3px 10px;margin-bottom:18px}
+.me{margin-left:auto;width:max-content;max-width:480px;background:#f3f3f3;border-radius:14px;padding:14px 20px}
+.me span{color:#2456a6;text-decoration:underline}
+p{margin:26px 0 20px}
+.site{display:flex;align-items:center;gap:18px;background:#f6f6f6;border-radius:14px;padding:14px 18px}
+.shot{width:170px;height:92px;border-radius:8px;background:#26303f;color:#fff;text-align:center;font-size:11px;letter-spacing:.06em;padding-top:20px;line-height:1.55}
+.shot b{display:block;font-size:17px;color:#ffd977}
+.site small{display:block;color:#777;font-size:14px}
+.card{border:1.5px solid #e6e6e6;border-radius:16px;padding:20px 22px;margin-top:22px}
+.row{display:flex;gap:13px;margin-top:15px;align-items:flex-start}
+.row div small{display:block;color:#777;font-size:14.5px}
+.ok{flex:none;width:21px;height:21px;border-radius:50%;background:#5f5f5f;margin-top:2px}
+.ok svg{display:block}
+.v{margin:26px 0 4px;font-size:21px;font-weight:650}
+.v+div{color:#444}
+body::after{content:"";position:fixed;inset:0;border:1px solid #c9ced6;pointer-events:none}
+</style>
+<div class="tag">Made-up example. This store and product aren't real.</div>
+<div class="me"><span>https://social.example/ad/glow-clip-light</span><br>Is this legit?</div>
+<p>The seller is Glow Clip Shop (glowclip.example), and the product is a clip-on reading light.</p>
+<div class="site"><div class="shot">ENDS TONIGHT<b>70% OFF</b>GLOW CLIP LIGHT</div><div>glowclip.example<small>Chrome on your computer</small></div></div>
+<div class="card">I'll run Product Check on this ad.<div id="r"></div></div>
+<div class="v">Verdict: Buy elsewhere</div>
+<div>It's a generic light at triple the price, and returns are store credit only.</div>
+<script>
+r.innerHTML=[
+["Open the ad and identify the product","Rechargeable clip-on reading light, $45"],
+["Check the seller for red flags","Countdown restarts on reload. Review counts don't match."],
+["Read the refund policy","Store credit only, within 14 days"],
+["Find what it actually is","A generic light sold under many names"],
+["Compare live prices and alternatives","Same light for $14. A sturdier one for $24."],
+["Give the verdict",""]
+].map(([a,b])=>`<div class="row"><span class="ok"><svg width="21" height="21" viewBox="0 0 21 21"><path d="M6 10.8l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div>${a}${b?`<small>${b}</small>`:""}</div></div>`).join("")
+</script>

@@ -1,0 +1,14 @@
+{
+  "name": "ai-sundries",
+  "description": "Small tools for working with AI, mostly Claude Code so far",
+  "owner": {
+    "name": "Pete Fleming"
+  },
+  "plugins": [
+    {
+      "name": "product-check",
+      "source": "./product-check",
+      "description": "Checks whether a product ad is legit and finds a better place to buy"
+    }
+  ]
+}
