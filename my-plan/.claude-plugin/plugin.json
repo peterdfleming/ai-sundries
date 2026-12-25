@@ -1,0 +1,8 @@
+{
+  "name": "my-plan",
+  "version": "0.1.0",
+  "description": "A custom pane for Claude Code that shows your project's plan, live, beside the chat",
+  "author": { "name": "Pete Fleming" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
