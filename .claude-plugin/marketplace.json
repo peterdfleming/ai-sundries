@@ -19,6 +19,11 @@
       "name": "my-plan",
       "source": "./my-plan",
       "description": "A custom pane for Claude Code that shows your project's plan, live, beside the chat"
+    },
+    {
+      "name": "keep-me-honest",
+      "source": "./keep-me-honest",
+      "description": "A fresh look at finished work, to catch the blind spots and biases you've stopped seeing"
     }
   ]
 }
