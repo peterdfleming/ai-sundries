@@ -2,7 +2,7 @@
 
 Point it at an empty folder, or one you've been throwing things into. It sorts what's there, asks you a few questions, and writes the project's README, the instructions for Claude, and your first plan.
 
-![A made-up example of Claude asking about a cookbook project, then showing the files and plan it will create](docs/example.png)
+![A made-up example: three loose files about a help center search project become an organized folder with a README, instructions for Claude, a plan, and a meeting summary](docs/example.png)
 
 ## Why I built it
 
@@ -25,36 +25,13 @@ In a Claude Code terminal session:
 3. Answer up to three questions: what it's for, what "done" looks like, and what you have already. It skips anything your files already answer.
 4. Look over the plan, and where each file will go. Change anything, then say yes.
 
-It works for any kind of project: a cookbook, a workshop, a research question, an app.
+It works for any kind of project: an app, a redesign, a research question, a workshop.
 
 ## Start with a mess
 
-Say you've been dropping things into a folder about a school garden (this one's made up):
+The picture at the top is a made-up software project: a better search for a help center. It starts as three files dropped into a folder: a call transcript, a brief and a PDF of support tickets.
 
-```
-garden/
-├── call transcript.txt
-├── Garden proposal.docx
-└── soil report.pdf
-```
-
-Afterward, everything has a place:
-
-```
-garden/
-├── README.md
-├── CLAUDE.md
-├── PLAN.md
-├── context/
-│   ├── Garden proposal.docx
-│   └── soil report.pdf
-└── meetings/
-    └── 2027-03-04-kickoff-call/
-        ├── call transcript.txt
-        └── summary.md
-```
-
-It read all three files first, so it already knew what the project was about. It also wrote the meeting summary.
+Claude reads all three first, so it already knows most of what it needs. Then it shows you where each file would go and what the plan looks like. Once you say yes, it files everything and writes the meeting summary.
 
 ## What you get
 
@@ -77,19 +54,19 @@ This goes with [My Plan](../my-plan/), which adds a pane beside your chat. Setup
 
 ## Example
 
-**This project is made up**, and so is the image at the top. Someone wants to make a neighborhood cookbook. After three questions, this is their `PLAN.md`:
+Here's the `PLAN.md` for that same made-up project:
 
 ```markdown
-# A printed cookbook with 40 recipes
+# A help center search that finds answers
 
-- [~] Write the recipe request
-- [ ] Send it to all 60 households
-- [ ] Collect and sort the recipes
-  - [ ] Check every one for allergens
-- [ ] Test the ten trickiest recipes
-- [ ] Lay out the pages
-- [ ] Get two printing quotes
-- [ ] Send it to the printer
+- [~] List the 50 most common searches
+- [ ] Find the searches with no results
+- [ ] Sketch the new results page
+- [ ] Build a clickable prototype
+  - [ ] Include a "no results" page
+- [ ] Test it with five customers
+- [ ] Fix what confused them
+- [ ] Hand it off to engineering
 ```
 
 And this is the whole `CLAUDE.md`:
@@ -100,8 +77,8 @@ And this is the whole `CLAUDE.md`:
 ## How to work here
 
 - The plan is in `PLAN.md`. Read it before starting. Update it as steps finish or the plan changes, without being asked.
-- `context/` holds the recipes people send in. Don't change those files.
-- `artifacts/` holds the pages you make.
+- `context/` holds background to read: the brief and the support tickets.
+- `meetings/` has one folder per meeting, with its transcript and summary.
 ```
 
 ## Good to know
