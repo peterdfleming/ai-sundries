@@ -1,0 +1,7 @@
+{
+  "name": "setup-project",
+  "version": "0.1.0",
+  "description": "Interviews you about a new project, then sets up the folder, the instructions for Claude, and a first plan",
+  "author": { "name": "Pete Fleming" },
+  "license": "MIT"
+}

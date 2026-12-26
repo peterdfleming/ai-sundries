@@ -34,6 +34,11 @@
       "name": "daily-review",
       "source": "./daily-review",
       "description": "Reads yesterday's Claude Code sessions and saves what you learned as short nuggets"
+    },
+    {
+      "name": "setup-project",
+      "source": "./setup-project",
+      "description": "Interviews you about a new project, then sets up the folder, the instructions for Claude, and a first plan"
     }
   ]
 }

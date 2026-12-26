@@ -15,6 +15,7 @@ They're mostly for Claude Code, and you don't need to be an engineer to use them
 | [Keep Me Honest](keep-me-honest/) | A fresh look at finished work, to catch the blind spots and biases you've stopped seeing |
 | [Adapt Idea](adapt-idea/) | Checks a shiny AI skill or workflow against your own setup, and tells you whether it's worth having |
 | [Daily Review](daily-review/) | Reads yesterday's Claude Code sessions and saves what you learned as short nuggets |
+| [Setup Project](setup-project/) | Interviews you about a new project, then sets up the folder, the instructions for Claude, and a first plan |
 | [Product Check](product-check/) | Tells you whether that Instagram ad is a scam, a markup, or a fair deal |
 
 ## Install
@@ -39,6 +40,10 @@ Each tool installs on its own. In a Claude Code terminal session, run the line f
 
 ```
 /plugin install daily-review --marketplace peterdfleming/ai-sundries
+```
+
+```
+/plugin install setup-project --marketplace peterdfleming/ai-sundries
 ```
 
 ```
