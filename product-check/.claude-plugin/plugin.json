@@ -1,6 +1,6 @@
 {
   "name": "product-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks whether a product ad is legit and finds a better place to buy",
   "author": { "name": "Pete Fleming" },
   "license": "MIT"

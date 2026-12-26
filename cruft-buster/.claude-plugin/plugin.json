@@ -1,6 +1,6 @@
 {
   "name": "cruft-buster",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Audits a messy Claude Code setup and proposes a cleanup",
   "author": { "name": "Pete Fleming" },
   "license": "MIT"
