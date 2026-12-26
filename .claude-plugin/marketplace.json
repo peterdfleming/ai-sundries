@@ -44,6 +44,11 @@
       "name": "refine-writing-style",
       "source": "./refine-writing-style",
       "description": "Builds a guide to how you write, and keeps improving it by comparing Claude's drafts with what you send"
+    },
+    {
+      "name": "meeting-notes",
+      "source": "./meeting-notes",
+      "description": "Writes a brief you can take notes in during a meeting, then turns the transcript and your notes into a summary"
     }
   ]
 }

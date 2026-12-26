@@ -1,0 +1,7 @@
+{
+  "name": "meeting-notes",
+  "version": "0.1.0",
+  "description": "Writes a brief you can take notes in during a meeting, then turns the transcript and your notes into a summary",
+  "author": { "name": "Pete Fleming" },
+  "license": "MIT"
+}

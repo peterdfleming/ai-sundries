@@ -17,6 +17,7 @@ They're mostly for Claude Code, and you don't need to be an engineer to use them
 | [Daily Review](daily-review/) | Reads yesterday's Claude Code sessions and saves what you learned as short nuggets |
 | [Setup Project](setup-project/) | Turns an empty folder, or a messy one, into a project: files sorted, instructions for Claude written, and a first plan |
 | [Refine Writing Style](refine-writing-style/) | Builds a guide to how you write, and keeps improving it by comparing Claude's drafts with what you send |
+| [Meeting Notes](meeting-notes/) | Writes a brief you can take notes in during a meeting, then turns the transcript and your notes into a summary |
 | [Product Check](product-check/) | Tells you whether that Instagram ad is a scam, a markup, or a fair deal |
 
 ## Install
@@ -49,6 +50,10 @@ Each tool installs on its own. In a Claude Code terminal session, run the line f
 
 ```
 /plugin install refine-writing-style --marketplace peterdfleming/ai-sundries
+```
+
+```
+/plugin install meeting-notes --marketplace peterdfleming/ai-sundries
 ```
 
 ```
