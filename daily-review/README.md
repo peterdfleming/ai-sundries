@@ -6,6 +6,8 @@ Claude reads your Claude Code sessions from the day before and saves what you le
 
 ## Why I built it
 
+Reflection is a powerful tool for self-improvement. This builds a few minutes of it into every morning.
+
 The more we learn about AI, the more we find there is to learn. And the harder it is to retain it all.
 
 So one of the first things I built in Claude Code was a system to capture and reinforce what I'm learning. It finds the moments where something surprised me, changed how I think, or just plain taught me something new.
