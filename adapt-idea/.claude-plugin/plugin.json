@@ -1,0 +1,7 @@
+{
+  "name": "adapt-idea",
+  "version": "0.1.0",
+  "description": "Checks a shiny AI skill or workflow against your own setup, and tells you whether it's worth having",
+  "author": { "name": "Pete Fleming" },
+  "license": "MIT"
+}

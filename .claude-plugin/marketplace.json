@@ -24,6 +24,11 @@
       "name": "keep-me-honest",
       "source": "./keep-me-honest",
       "description": "A fresh look at finished work, to catch the blind spots and biases you've stopped seeing"
+    },
+    {
+      "name": "adapt-idea",
+      "source": "./adapt-idea",
+      "description": "Checks a shiny AI skill or workflow against your own setup, and tells you whether it's worth having"
     }
   ]
 }

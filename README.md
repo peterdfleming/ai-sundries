@@ -14,6 +14,7 @@ They're mostly for Claude Code, and you don't need to be an engineer to use them
 | [Cruft Buster](cruft-buster/) | Finds what's gone stale in your Claude Code setup, then cleans it up |
 | [My Plan](my-plan/) | Adds a custom pane to Claude Code that shows your project's plan, live, beside the chat |
 | [Keep Me Honest](keep-me-honest/) | A fresh look at finished work, to catch the blind spots and biases you've stopped seeing |
+| [Adapt Idea](adapt-idea/) | Checks a shiny AI skill or workflow against your own setup, and tells you whether it's worth having |
 
 ## Install
 
@@ -33,6 +34,10 @@ Each tool installs on its own. In a Claude Code terminal session, run the line f
 
 ```
 /plugin install keep-me-honest --marketplace peterdfleming/ai-sundries
+```
+
+```
+/plugin install adapt-idea --marketplace peterdfleming/ai-sundries
 ```
 
 In the Claude desktop app, click **+** next to the prompt box, then **Plugins**, then **Add marketplace**, and enter `peterdfleming/ai-sundries`.
