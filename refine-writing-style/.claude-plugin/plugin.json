@@ -1,0 +1,7 @@
+{
+  "name": "refine-writing-style",
+  "version": "0.1.0",
+  "description": "Builds a guide to how you write, and keeps improving it by comparing Claude's drafts with what you send",
+  "author": { "name": "Pete Fleming" },
+  "license": "MIT"
+}

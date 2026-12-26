@@ -39,6 +39,11 @@
       "name": "setup-project",
       "source": "./setup-project",
       "description": "Turns an empty folder, or a messy one, into a project: files sorted, instructions for Claude written, and a first plan"
+    },
+    {
+      "name": "refine-writing-style",
+      "source": "./refine-writing-style",
+      "description": "Builds a guide to how you write, and keeps improving it by comparing Claude's drafts with what you send"
     }
   ]
 }
