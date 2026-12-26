@@ -2,11 +2,9 @@
 
 # ai-sundries
 
-Hi, I'm Pete. I focus on people, product and design, and I help teams find where AI can make a difference. I also love to tinker.
+Hi, I'm Pete. I work with product and design teams, and I build small AI tools when something bugs me: a cluttered Claude setup, losing track of a plan, sketchy Instagram ads, falling for my own bullshit.
 
-These are small tools I built for myself first, mostly for Claude Code. They're for product and design people, and anyone else who's curious. You don't need to be an engineer to use them.
-
-I'm still figuring a lot of this out, and I share what I learn on [LinkedIn](https://www.linkedin.com/in/peterfleming/). Come say hi.
+They're mostly for Claude Code, and you don't need to be an engineer to use them. I share what I'm learning on [LinkedIn](https://www.linkedin.com/in/peterfleming/).
 
 ## The tools
 
