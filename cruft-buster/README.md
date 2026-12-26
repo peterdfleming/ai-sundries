@@ -10,7 +10,9 @@ Cruft Buster finds what's gone stale in your Claude Code setup (your harness: th
 
 Over time, your harness grows barnacles. Rules contradict each other, links go dead, and old instructions fix problems the latest models don't have.
 
-Claude Code's `/doctor` command does a great job at some of the cleanup...but I found I wanted a bit more. So I built this to catch the rest.
+Claude Code's `/doctor` command does a great job at some of the cleanup...but I found I wanted a bit more. So I built this.
+
+There's some overlap: `/doctor` flags unused skills, and `/doctor prompt-audit` looks for outdated and conflicting instructions. Cruft Buster also looks for agents you don't use and plans you forgot about, puts everything in one report, and keeps a log of each cleanup.
 
 ## Install
 
@@ -48,7 +50,7 @@ A report saved in your project, with:
 
 ## Example
 
-**This setup is made up.** The findings come from a test run on a sample setup filled with clutter.
+**This setup is made up**, and so is the image. It belongs to a designer working on a mobile app.
 
 ![A made-up example of Claude auditing a messy setup, then asking what to clean up](docs/example.png)
 
@@ -58,18 +60,18 @@ The report spells out each change:
 >
 > | Finding | Where | Proposed change |
 > | --- | --- | --- |
-> | Two agents unused in 90 days | `logo-critic`, `slogan-writer` | Archive them |
-> | Skill unused in 90 days | `logo-ideas` | Turn it off |
-> | Drafts go in two different places | Two `CLAUDE.md` files | Keep the bakery rule |
+> | Two agents unused in 90 days | `icon-critic`, `feature-namer` | Archive them |
+> | Skill unused in 90 days | `persona-maker` | Turn it off |
+> | Drafts go in two different places | Two `CLAUDE.md` files | Keep the mobile app rule |
 > | File names have two formats | Two `CLAUDE.md` files | Keep date first |
-> | Supplier list is missing | `bakery/CLAUDE.md` | Cut the line |
-> | `label-maker` skill doesn't exist | `bakery/CLAUDE.md` | Cut the line |
-> | Plan is finished | `plans/new-oven.md` | Archive it |
+> | Color guide is missing | `mobile-app/CLAUDE.md` | Cut the line |
+> | `screenshot-resizer` skill doesn't exist | `mobile-app/CLAUDE.md` | Cut the line |
+> | Plan is finished | `plans/dark-mode.md` | Archive it |
 > | Rules patch old model habits | `~/.claude/CLAUDE.md` | Cut two lines |
 >
-> **Your call:** The `tax-prep` skill has no recent uses, but it's a once-a-year skill. The summer market plan hasn't changed in 150 days, but "Print signs" is still open.
+> **Your call:** The `annual-survey` skill has no recent uses, but it's a once-a-year skill. The onboarding plan hasn't changed in 150 days, but "Test with new users" is still open.
 >
-> **Kept on purpose:** "Never email customers without asking me first" and the allergen rules.
+> **Kept on purpose:** "Never email customers without asking me first" and the accessibility rules.
 
 ## Good to know
 

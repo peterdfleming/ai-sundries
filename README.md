@@ -20,6 +20,14 @@ They're mostly for Claude Code, and you don't need to be an engineer to use them
 | [Meeting Notes](meeting-notes/) | Briefs you before a meeting, gives you a place for live notes, and turns the transcript and your notes into a summary |
 | [Product Check](product-check/) | Tells you whether that Instagram ad is a scam, a markup, or a fair deal |
 
+## Before you install
+
+Expect opinions, and don't just take my word for it. Give Claude the link to a tool and ask:
+
+> Read everything in this folder. Do you see any security or privacy problems with installing it on my computer?
+
+It's a good habit with anything you install from the internet. It won't catch everything, but these are all short, so you can read them yourself, too.
+
 ## Install
 
 Each tool installs on its own. In a Claude Code terminal session, run the line for the one you want:
@@ -60,9 +68,7 @@ Each tool installs on its own. In a Claude Code terminal session, run the line f
 /plugin install product-check --marketplace peterdfleming/ai-sundries
 ```
 
-In the Claude desktop app, click **+** next to the prompt box, then **Plugins**, then **Add marketplace**, and enter `peterdfleming/ai-sundries`.
-
-Expect opinions. Read a tool before you install it. They're all short.
+In the Claude desktop app, click **+** next to the prompt box and choose **Add plugins** (or **Plugins**, then **Browse plugins**). Add `peterdfleming/ai-sundries` as a marketplace, then pick a tool. If you don't see a way to add it, use the terminal line above. Tools you install there work in the desktop app, too.
 
 ## License
 

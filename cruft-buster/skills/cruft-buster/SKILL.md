@@ -3,13 +3,16 @@ name: cruft-buster
 description: >-
   Use when the user wants to audit or clean up their own Claude Code setup: "cruft buster", "bust the cruft",
   "clean up my setup", "audit my harness", "is my setup drifting", or after a new model release.
-  Finds what /doctor doesn't: unused agents, contradictions between CLAUDE.md files, dead references,
-  stale plans, and rules the current model no longer needs. Report first, changes only on the user's OK.
+  Finds unused agents, stale plans, dead references, contradictions between CLAUDE.md files, and rules the
+  current model no longer needs. Report first, changes only on the user's OK.
 ---
 
 # Cruft Buster
 
-A setup audit. It covers the **gap `/doctor` leaves**, not the whole setup. Doctor already handles install health, unused skills/plugins/MCP servers, global-vs-project CLAUDE.md duplicates, derivable CLAUDE.md lines, slow hooks and permissions. Don't redo those.
+A cleanup audit of the user's agents, skills, plans and rules. It isn't a full setup check.
+
+- **Leave to `/doctor`:** install health, unused plugins and MCP servers, duplicate CLAUDE.md files, CLAUDE.md lines Claude could work out from the code, slow hooks and permissions.
+- **Some overlap is fine:** `/doctor` also flags unused skills, and `/doctor prompt-audit` also looks for outdated or conflicting instructions. If the user has already run either one, don't repeat what it found.
 
 **Paths**
 

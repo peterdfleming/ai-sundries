@@ -87,6 +87,50 @@ class Sessions(unittest.TestCase):
             self.session("secret", ("user", "SENSITIVE", cwd), extra=[tool])
             self.assertHidden("secret")
 
+    def tool(self, **given):
+        return {"type": "assistant", "message": {"content": [{"type": "tool_use", "input": given}]}}
+
+    def test_command_that_points_at_private_folder_with_a_short_path(self):
+        self.ready()
+        for cwd, command in (
+            (self.root, 'cd "My Team" && cat "one on ones/sam.md"'),
+            (self.root, 'cd My\\ Team; ls one\\ on\\ ones'),
+            (self.root, 'grep -rh pay "My Team/one on ones"'),
+            (self.root, 'git -C "My Team" log "one on ones"'),
+            (self.root, "cat My*/one*/sam.md"),
+            (self.work, 'cd "../My Team" && grep -rh pay "one on ones"'),
+            (os.path.dirname(self.private), 'grep -rh pay "one on ones"'),
+            (os.path.dirname(self.private), "cat 'one on ones/sam.md' && echo it's"),
+            (os.path.dirname(self.private), "bash -c \"cd 'one on ones' && ls\""),
+            (self.root, 'cat "My Team"/{notes,"one on ones"}/sam.md'),
+        ):
+            with self.subTest(command=command):
+                self.session("secret", ("user", "SENSITIVE", cwd), extra=[self.tool(command=command)])
+                self.assertHidden("secret")
+
+    def test_search_or_typed_command_in_private_folder(self):
+        self.ready()
+        parent = os.path.dirname(self.private)
+        self.session("secret", ("user", "SENSITIVE", parent), extra=[self.tool(pattern="pay", path="one on ones")])
+        self.assertHidden("secret")
+        self.session("secret", ("user", "SENSITIVE <bash-input>ls 'one on ones'</bash-input>", parent))
+        self.assertHidden("secret")
+
+    def test_odd_text_does_not_stop_the_review(self):
+        self.ready()
+        self.session("ok", ("user", "hello", self.work), extra=[
+            self.tool(command="grep '[6-1]' [z-a]*", pattern="[6-1]/[z-a]"), {"type": "assistant", "message": "x"}])
+        code, out = self.run_it("list")[:2]
+        self.assertIn("| ok |", out)
+
+    def test_everyday_words_are_not_private(self):
+        health = os.path.join(self.root, "health")
+        os.makedirs(health)
+        self.run_it("setup", "--log", self.log, "--private", health)
+        self.session("ok", ("user", "Check the health of the site", self.root),
+                     extra=[self.tool(command="cd website && ls src/health", description="Check health")])
+        self.assertIn("| ok |", self.run_it("list")[1])
+
     def test_similar_folder_names(self):
         self.ready()
         self.session("team", ("user", "hello", self.private + "2"))
@@ -132,6 +176,17 @@ class Sessions(unittest.TestCase):
         out = self.run_it("read", "ok", *self.dates())[1]
         for s in (key, "hunter2", "NOISE"):
             self.assertNotIn(s, out)
+
+    def test_hides_other_ways_of_writing_a_password(self):
+        self.ready()
+        stripe = "sk_" + "live_" + "a1B2" * 6
+        for text in (stripe, "my password is hunter2", '{"password": "hunter2"}', "DB_PASSWORD='hunter2 x'", "api-key: hunter2"):
+            with self.subTest(text=text):
+                self.session("ok", ("user", text, self.work))
+                out = self.run_it("read", "ok", *self.dates())[1]
+                self.assertIn("[hidden]", out)
+                self.assertNotIn("hunter2", out)
+                self.assertNotIn(stripe, out)
 
     def test_marks_notes(self):
         self.ready()

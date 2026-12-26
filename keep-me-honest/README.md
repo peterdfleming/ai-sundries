@@ -56,34 +56,34 @@ One of three verdicts, then each problem with why it matters and a suggested fix
 
 ## Example
 
-**The library, the event and the numbers are made up**, and so is the image at the top. The draft is an email asking a library board to approve a Repair Day, where volunteers fix neighbors' broken things for free.
+**The app, the beta and the numbers are made up**, and so is the image at the top. The draft is an email asking a leadership team to approve a customer beta of a new scheduling app.
 
-> **Verdict:** Real problems here. The plan can't serve the crowd it expects.
+> **Verdict:** Real problems here. The plan can't serve the customers it invites.
 >
-> **1. There aren't enough volunteers**
-> - **What it is:** You expect 120 visitors. Six volunteers, at 45 minutes a repair, can finish about 30 in four hours.
-> - **Why it matters:** Most people would go home with their toaster still broken, and the email promises that "nobody will have to wait long."
-> - **Suggested fix:** Take sign-ups for 30 repairs, or find more volunteers before you ask for approval.
+> **1. There aren't enough people to run it**
+> - **What it is:** You're inviting 120 customers on day one. Six people, at 45 minutes a setup call, can finish about 30 in four hours.
+> - **Why it matters:** Most customers would be stuck waiting, and the email promises that "nobody will have to wait long."
+> - **Suggested fix:** Start with 30 customers, or find more people before you ask for approval.
 >
-> **2. Nothing about safety**
-> - **What it is:** Volunteers would fix electrical items and hand them back, with no mention of testing or insurance.
-> - **Why it matters:** It's likely to be the board's first question.
-> - **Suggested fix:** Say who tests each item, and whether the library's insurance covers the event.
+> **2. Nothing about privacy**
+> - **What it is:** The beta copies customers' calendars into the new app, with no mention of who can see them or when they're deleted.
+> - **Why it matters:** It's likely to be leadership's first question.
+> - **Suggested fix:** Say who has access, and what happens to the data when the beta ends.
 >
 > **3. The budget doesn't add up**
-> - **What it is:** The total says $750. The three items add up to $850.
-> - **Why it matters:** The board could approve too little, or stop trusting the other numbers.
-> - **Suggested fix:** Change the total to $850, or cut $100.
+> - **What it is:** The total says $7,500. The three items add up to $8,500.
+> - **Why it matters:** They could approve too little, or stop trusting the other numbers.
+> - **Suggested fix:** Change the total to $8,500, or cut $1,000.
 >
 > **4. The date is wrong**
-> - **What it is:** March 14, 2027 is a Sunday, not a Saturday.
-> - **Why it matters:** People could show up on the wrong day.
-> - **Suggested fix:** Choose Saturday, March 13 or Sunday, March 14.
+> - **What it is:** March 14, 2027 is a Sunday, not a Monday.
+> - **Why it matters:** The team and the customers could plan for different days.
+> - **Suggested fix:** Change it to Monday, March 15.
 >
 > **5. It never asks for approval**
 > - **What it is:** The subject line says "Approval", but the email ends with "Let us know what you think!"
 > - **Why it matters:** You could get friendly comments instead of a decision.
-> - **Suggested fix:** End with "Please approve the date, the room and the budget by [date]."
+> - **Suggested fix:** End with "Please approve the start date, the customer list and the budget by [date]."
 
 When there's nothing to fix, the whole review is short:
 

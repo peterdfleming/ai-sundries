@@ -61,11 +61,12 @@ Each log also has a one-line summary of the day and a list of the sessions it co
 
 This tool reads your conversations, so here's exactly what it does:
 
-- **A script enforces your private folders.** If a session worked in one, or mentions its path, the whole session is left out. Claude only sees how many were skipped.
+- **A script enforces your private folders.** If a session worked in one, mentions its path, or ran a command that pointed at it, the whole session is left out. Claude only sees how many were skipped.
 - **It won't start without an answer.** You have to name your private folders or say you don't have any.
 - **It leaves out more than it needs to.** One mention of a private folder skips the whole session, even if the rest was fine.
+- **It goes by folder, so it can miss things.** If Claude searched a bigger folder and pulled in something from a private one without naming it, the script can't tell.
 - **It can't recognize a private topic.** If you talk about something sensitive in an ordinary folder, Claude will read it. It's told to keep other people, company secrets and passwords out of the log, but check before you share one.
-- **The script only reads your sessions.** It makes no network calls and hides common types of keys and passwords. What it shows Claude goes to Claude, like anything else in a session.
+- **The script only reads your sessions.** It makes no network calls. It hides common types of keys and passwords, but not every kind. What it shows Claude goes to Claude, like anything else in a session.
 
 The privacy rules have [tests](tests/test_sessions.py), which run on made-up sessions.
 

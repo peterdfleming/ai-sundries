@@ -108,4 +108,4 @@ Sources: <scam checkers and review pages used, as links>
 
 It's fine to combine, e.g. "Buy elsewhere, or a better alternative if you want it to last."
 
-Stay fair: a dropship store isn't automatically a scam. Say what the user actually risks (overpaying, slow China shipping, a hard return) rather than calling everything a scam.
+Stay fair: a dropship store isn't automatically a scam. Say what the user actually risks (overpaying, slow overseas shipping, a hard return) rather than calling everything a scam.

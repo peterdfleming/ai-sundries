@@ -5,11 +5,12 @@
   python3 -I sessions.py list [--from YYYY-MM-DD] [--to YYYY-MM-DD]
   python3 -I sessions.py read ID --from YYYY-MM-DD --to YYYY-MM-DD
 
-A session is left out completely if it ever worked in a private folder, or if the folder's
-path appears anywhere in it. Nothing from a left-out session is printed except a count.
+A session is left out completely if it ever worked in a private folder, if the folder's path
+appears anywhere in it, or if one of its commands pointed at the folder with a shorter path.
+Nothing from a left-out session is printed except a count.
 Session files are only read, never changed. The script makes no network calls.
 """
-import argparse, datetime as dt, glob, json, os, re, sys
+import argparse, datetime as dt, fnmatch, glob, json, os, re, shlex, sys
 
 BASE = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
 CONFIG = os.path.join(BASE, "daily-review.json")
@@ -20,9 +21,15 @@ TAG = re.compile(r"</?command-name>")
 NOTE = re.compile(r"\b(note for (the |my )?daily review|daily review note)\b", re.I)
 SECRETS = re.compile(
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(-----END [A-Z ]*PRIVATE KEY-----|$)"
-    r"|\b(sk-|ghp_|gho_|github_pat_|xox[abprs]-|AKIA|AIza)[\w-]{10,}"
-    r"|(?<=[Bb]earer )[\w.~+/-]{16,}=*"
-    r"|(?i:(?<=password=)|(?<=password: )|(?<=api_key=)|(?<=token=)|(?<=secret=))\S+", re.S)
+    r"|\b(sk-|[srp]k_(live|test)_|whsec_|ghp_|gho_|github_pat_|xox[abprs]-|AKIA|AIza)[\w-]{10,}"
+    r"|(?<=[Bb]earer )[\w.~+/-]{16,}=*", re.S)
+NAMED_SECRETS = re.compile(
+    r"((?:password|passphrase|passwd|api[_-]?key|token|secret)[\"']?\s*[=:]\s*|(?:password|passphrase) is\s+)"
+    r"(\"[^\"\n]+\"|'[^'\n]+'|\S+)", re.I)
+
+
+def hide(text):
+    return NAMED_SECRETS.sub(r"\1[hidden]", SECRETS.sub("[hidden]", text))
 
 
 def stop(message):
@@ -89,23 +96,103 @@ def relative_patterns(path, folders):
         for folder in folders:
             rel = os.path.relpath(folder, cwd)
             if rel != "." and rel.strip("./"):
-                out.append(re.compile(r"(?<![\w-])" + re.escape(rel) + "/", re.I))
+                # One word, like "health", needs a slash after it. Otherwise any mention of the word would match.
+                end = r"(?!\w)" if "/" in rel.replace("../", "") else "/"
+                out.append(re.compile(r"(?<![\w-])" + re.escape(rel) + end, re.I))
     return out
+
+
+def same_name(name, pattern):
+    """Compare one part of a path. The pattern can use * and ?, or be ordinary text like "[6-1]"."""
+    try:
+        return name == pattern or fnmatch.fnmatchcase(name, pattern)
+    except re.error:
+        return False
+
+
+def inside(path, folders):
+    """True if the path is a private folder or something in one. Understands * and ? in the path."""
+    parts = os.path.normpath(path).lower().split(os.sep)
+    for f in folders:
+        private = f.lower().split(os.sep)
+        if len(parts) >= len(private) and all(same_name(b, a) for a, b in zip(parts, private)):
+            return True
+    return False
+
+
+def split_command(command):
+    try:
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+        lexer.whitespace_split, lexer.commenters = True, ""
+        return list(lexer)
+    except ValueError:
+        return [w.strip("\"'") for w in re.findall(r"\"[^\"\n]*\"|'[^'\n]*'|[^\s;|&()<>]+", command)]
+
+
+def spread(word):
+    """Turn {a,b}/c into a/c and b/c, the way a shell does."""
+    found = re.search(r"\{([^{}]*,[^{}]*)\}", word)
+    if not found or len(word) > 500:
+        return [word]
+    return [w for part in found[1].split(",") for w in spread(word[:found.start()] + part + word[found.end():])][:200]
+
+
+def command_opens(words, start, folders):
+    """Follow a command's folder changes (cd, pushd, -C) and check each path it names along the way."""
+    here, places = start, [start]
+    for before, word in zip([""] + words, words):
+        if before in ("-c", "-lc", "eval") and any(command_opens(split_command(word), p, folders) for p in places):
+            return True
+        for w in {x for part in spread(word) for x in (part, *re.split("[=:]", part))}:
+            if w and any(inside(os.path.join(p, os.path.expanduser(w)), folders) for p in places):
+                return True
+        if before in ("cd", "pushd", "-C"):
+            here = os.path.join(here, os.path.expanduser(word))
+            places.append(here)
+    return False
+
+
+def tool_opens(record, cwds, folders):
+    """True if a tool call, or a command the user ran with !, pointed at a private folder."""
+    message = record.get("message") if isinstance(record, dict) else None
+    content = message.get("content") if isinstance(message, dict) else None
+    blocks = content if isinstance(content, list) else [{"type": "text", "text": content}]
+    for b in blocks:
+        if not isinstance(b, dict):
+            continue
+        given = b.get("input") if b.get("type") == "tool_use" else None
+        given = given if isinstance(given, dict) else {}
+        commands = [given["command"]] if isinstance(given.get("command"), str) else []
+        if isinstance(b.get("text"), str):
+            commands += re.findall(r"<bash-input>(.*?)</bash-input>", b["text"], re.S)
+        commands = [split_command(c) for c in commands]
+        paths = [v for k, v in given.items() if k != "command" and isinstance(v, str) and len(v) < 1000]
+        for cwd in cwds:
+            if any(command_opens(c, cwd, folders) for c in commands):
+                return True
+            if any(inside(os.path.join(cwd, v), folders) for v in paths):
+                return True
+    return False
 
 
 def is_private(path, folders):
     if not folders:
         return False
     patterns = private_patterns(folders) + relative_patterns(path, folders)
+    folders = {x for f in folders for x in (f, os.path.realpath(f))}
+    cwds = {r["cwd"] for r in records(path) if isinstance(r.get("cwd"), str)}
     if any(p.search(path) for p in patterns):
         return True
     with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             try:
-                parts = strings(json.loads(line))
+                record = json.loads(line)
+                parts = strings(record)
             except ValueError:
-                parts = [line]
+                record, parts = None, [line]
             if any(p.search(s.replace("\\", "")) for s in parts for p in patterns):
+                return True
+            if tool_opens(record, cwds, folders):
                 return True
     return False
 
@@ -130,7 +217,7 @@ def messages(path, start, end):
             content = "\n".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text")
         if not isinstance(content, str):
             continue
-        text = SECRETS.sub("[hidden]", TAG.sub("", NOISE.sub("", content))).strip()
+        text = hide(TAG.sub("", NOISE.sub("", content))).strip()
         if text:
             yield r["type"], d, text
 
@@ -140,7 +227,7 @@ def title(path):
     for r in records(path):
         if r.get("type") in ("custom-title", "ai-title"):
             found[r["type"]] = r.get("customTitle") or r.get("aiTitle")
-    return SECRETS.sub("[hidden]", str(found.get("custom-title") or found.get("ai-title") or "Untitled"))[:90]
+    return hide(str(found.get("custom-title") or found.get("ai-title") or "Untitled"))[:90]
 
 
 def folder(path):
