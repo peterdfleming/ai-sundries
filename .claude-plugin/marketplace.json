@@ -29,6 +29,11 @@
       "name": "adapt-idea",
       "source": "./adapt-idea",
       "description": "Checks a shiny AI skill or workflow against your own setup, and tells you whether it's worth having"
+    },
+    {
+      "name": "daily-review",
+      "source": "./daily-review",
+      "description": "Reads yesterday's Claude Code sessions and saves what you learned as short nuggets"
     }
   ]
 }

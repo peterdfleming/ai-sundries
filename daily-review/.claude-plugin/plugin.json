@@ -1,0 +1,7 @@
+{
+  "name": "daily-review",
+  "version": "0.1.0",
+  "description": "Reads yesterday's Claude Code sessions and saves what you learned as short nuggets",
+  "author": { "name": "Pete Fleming" },
+  "license": "MIT"
+}
