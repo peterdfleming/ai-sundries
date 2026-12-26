@@ -48,7 +48,7 @@
     {
       "name": "meeting-notes",
       "source": "./meeting-notes",
-      "description": "Writes a brief you can take notes in during a meeting, then turns the transcript and your notes into a summary"
+      "description": "Briefs you before a meeting, gives you a place for live notes, and turns the transcript and your notes into a summary"
     }
   ]
 }
