@@ -1,7 +1,7 @@
 {
   "name": "setup-project",
   "version": "0.1.0",
-  "description": "Interviews you about a new project, then sets up the folder, the instructions for Claude, and a first plan",
+  "description": "Turns an empty folder, or a messy one, into a project: files sorted, instructions for Claude written, and a first plan",
   "author": { "name": "Pete Fleming" },
   "license": "MIT"
 }

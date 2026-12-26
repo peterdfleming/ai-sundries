@@ -1,12 +1,14 @@
 # Setup Project
 
-Start a new project with Claude without starting from a blank folder. It asks you three questions, then writes the project's README, the instructions for Claude, and your first plan.
+Point it at an empty folder, or one you've been throwing things into. It sorts what's there, asks you a few questions, and writes the project's README, the instructions for Claude, and your first plan.
 
 ![A made-up example of Claude asking about a cookbook project, then showing the files and plan it will create](docs/example.png)
 
 ## Why I built it
 
 I was setting up every new project by hand, and doing it a little differently each time. I wanted one step that works the same way every time.
+
+What I like most is that you don't have to use it at the very beginning. I usually have a folder already, with some random stuff in it: a meeting transcript, a Word doc, maybe a PDF. I run this on that folder, and the jumble turns into a nice, clean project.
 
 ## Install
 
@@ -18,12 +20,41 @@ In a Claude Code terminal session:
 
 ## Use it
 
-1. Make an empty folder for your project and open Claude Code in it.
+1. Open Claude Code in your project's folder. It can be empty, or already have files in it.
 2. Say "set up this project."
-3. Answer three questions: what it's for, what "done" looks like, and what you have already.
-4. Look over the list of files and the plan. Change anything, then say yes.
+3. Answer up to three questions: what it's for, what "done" looks like, and what you have already. It skips anything your files already answer.
+4. Look over the plan, and where each file will go. Change anything, then say yes.
 
 It works for any kind of project: a cookbook, a workshop, a research question, an app.
+
+## Start with a mess
+
+Say you've been dropping things into a folder about a school garden (this one's made up):
+
+```
+garden/
+├── call transcript.txt
+├── Garden proposal.docx
+└── soil report.pdf
+```
+
+Afterward, everything has a place:
+
+```
+garden/
+├── README.md
+├── CLAUDE.md
+├── PLAN.md
+├── context/
+│   ├── Garden proposal.docx
+│   └── soil report.pdf
+└── meetings/
+    └── 2027-03-04-kickoff-call/
+        ├── call transcript.txt
+        └── summary.md
+```
+
+It read all three files first, so it already knew what the project was about. It also wrote the meeting summary.
 
 ## What you get
 
@@ -75,6 +106,7 @@ And this is the whole `CLAUDE.md`:
 
 ## Good to know
 
-- **It asks before it creates anything,** and it won't overwrite files you already have.
+- **It asks before it creates or moves anything.** You see where each file would go first. It won't rename, overwrite or delete your files, and it leaves code where it is.
+- **It reads what's in the folder.** Take out anything you don't want Claude to see before you run it.
 - **It won't make things up.** If you don't know something yet, it goes under "Open questions".
 - **For code that already exists,** use Claude Code's built-in `/init`, which reads the code and writes a `CLAUDE.md` for it.
